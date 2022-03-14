@@ -60,6 +60,9 @@ When it creates it, it'll look like below.
 5. Copy and paste the url generated below to your browser. Select which Server you want to test your bot on.
 <img width="821" alt="image" src="https://user-images.githubusercontent.com/13317525/158102006-283f92b7-1a03-41ad-8dcf-847db36158f1.png">
 
-6. Approve it for all its requested permissions. It'll ping your Server that it's added.
+6. Approve it for all its requested permissions.
 <img width="863" alt="image" src="https://user-images.githubusercontent.com/13317525/158102075-792d0b8b-5720-4f91-b3bb-b050a70f9815.png">
+
+7. To confirm it's added, check your selected Server on Discord. It'll ping it's added
+<img width="880" alt="image" src="https://user-images.githubusercontent.com/13317525/158102201-2ea37c71-d13f-42be-a6b7-f09a9e8dd661.png">
 
