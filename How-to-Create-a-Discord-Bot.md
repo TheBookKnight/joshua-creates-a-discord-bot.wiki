@@ -53,7 +53,7 @@ When it creates it, it'll look like below.
          3. `https://discord.com/api/oauth2/authorize` describes what permissions your bot will have on the server you are adding it to.
          4. `scope=bot%20applications.commands` specifies that you want to add this application as a Discord bot, with the ability to create slash commands.
     2. For 'Scope', select 'bot' 
-<img width="1254" alt="image" src="https://user-images.githubusercontent.com/13317525/158101702-dfb643ef-3b5d-4679-9f30-565127bab742.png">
+<img width="1350" alt="image" src="https://user-images.githubusercontent.com/13317525/158107090-48405353-9520-4be7-9d6c-85c53d21f985.png">
     3. For 'Bot Permissions', select the following from the image below. 
 <img width="1247" alt="image" src="https://user-images.githubusercontent.com/13317525/158101806-306b9524-c3f9-4afd-9ebb-5dafb10b1e9e.png">
 
