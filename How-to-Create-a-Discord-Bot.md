@@ -129,7 +129,10 @@ rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: commands })
     1. You can find the `clientId` and `guildId` in Discord.
          1. Go to your settings. 
          2. On the "Advanced" page, turn on "Developer Mode". This will enable a "Copy ID" button in the context menu when you right-click on a server icon, a user's profile, etc.
+<img width="953" alt="image" src="https://user-images.githubusercontent.com/13317525/158106061-d24b336a-ca2b-4e1d-95ba-dc74b2977957.png">
+<img width="224" alt="image" src="https://user-images.githubusercontent.com/13317525/158106244-e1ccdb68-0d78-48d4-94ce-4f649e349f01.png">
 
+Your config.json should look similarly like below
 ```
 {
     "clientId": "123456789012345678",
