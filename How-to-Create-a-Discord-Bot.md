@@ -98,7 +98,7 @@ client.login(token);
 # CH 3: Add Command Handling
 You'll need command handling to handle the bot's conditional scenarios better than chaining `if / else if`.
 
-1. Install the REST Discord API types via `npm install @discordjs/rest discord-api-types`
+1. Install the REST Discord API types via `npm install @discordjs/builders @discordjs/rest discord-api-types`
 2. Create the deploy-commands.js script with below. 
      1. You'll need to pay attention to the following variables
            - `clientId` - Your client's id
