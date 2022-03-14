@@ -66,3 +66,60 @@ When it creates it, it'll look like below.
 7. To confirm it's added, check your selected Server on Discord. It'll ping it's added
 <img width="880" alt="image" src="https://user-images.githubusercontent.com/13317525/158102201-2ea37c71-d13f-42be-a6b7-f09a9e8dd661.png">
 
+8. Create the main file index.js with the below code. Won't work if you don't have your config.json set up (see `CH 2: Step 2`)
+```
+// Require the necessary discord.js classes
+const { Client, Intents } = require('discord.js');
+const { token } = require('./config.json');
+
+// Create a new client instance
+const client = new Client({ intents: [Intents.FLAGS.GUILDS] });
+
+// When the client is ready, run this code (only once)
+client.once('ready', () => {
+	console.log('Ready!');
+});
+
+// Login to Discord with your client's token
+client.login(token);
+``` 
+
+9. Add to your package.json in the 'scripts' section below. 
+```
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "main": "index.js"
+  },
+```
+
+10. Run the app via `node index.js` or `node .`. You should see it log in your CLI "Ready!"
+
+
+# CH 3: Add Command Handling
+You'll need command handling to handle the bot's conditional scenarios better than chaining `if / else if`.
+
+1. Install the REST Discord API types via `npm install @discordjs/rest discord-api-types`
+2. Replace the index.js script with below. 
+     1. You'll need to pay attention to the following variables
+           - `clientId` - Your client's id
+           - `guildId` - Your development server's id
+           - `commands` - An array of commands to register. The slash command builder from `@discordjs/builders` is used to build the data for your commands
+```
+const { SlashCommandBuilder } = require('@discordjs/builders');
+const { REST } = require('@discordjs/rest');
+const { Routes } = require('discord-api-types/v9');
+const { clientId, guildId, token } = require('./config.json');
+
+const commands = [
+	new SlashCommandBuilder().setName('ping').setDescription('Replies with pong!'),
+	new SlashCommandBuilder().setName('server').setDescription('Replies with server info!'),
+	new SlashCommandBuilder().setName('user').setDescription('Replies with user info!'),
+]
+	.map(command => command.toJSON());
+
+const rest = new REST({ version: '9' }).setToken(token);
+
+rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: commands })
+	.then(() => console.log('Successfully registered application commands.'))
+	.catch(console.error);
+```
