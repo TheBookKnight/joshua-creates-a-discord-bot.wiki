@@ -29,7 +29,7 @@ When it creates it, it'll look like below.
 <img width="535" alt="image" src="https://user-images.githubusercontent.com/13317525/158095032-dd7cc6ac-a574-406f-974f-50603a7a888d.png">
 
 3. Run `npm install discord.js`. It'll download dependencies to interact with Discord API.
-    1. Optional, but run `npm install --save-dev eslint`. Linters check syntax and enforces consistent code that follows specific style rules. But, you can define them yourself. Follow the rest of [these steps](https://discordjs.guide/preparations/setting-up-a-linter.html#setting-up-eslint-rules) to define some rules
+    1. Optional, but run `npm install --save-dev eslint`. Linters check syntax and enforces consistent code that follows specific style rules. But, you can define them yourself. Follow the rest of [these steps](https://discordjs.guide/preparations/setting-up-a-linter.html#setting-up-eslint-rules) to define some rules. So, when you run `npx eslint *.js`, it'll enforce the linting rules.
 
 # CH 2: Setup your Discord bot app for the server
 
@@ -39,7 +39,7 @@ When it creates it, it'll look like below.
 2. Create a config.json file like below (should not commit, add this to .gitignore). And add your token to it.
 ```
 {
-	"token": "your-token-goes-here"
+	"token": "your-token-goes-here" // in this case 'OTUyNzM4MjMxMTMxMjA1NjQy.Yi6Ynw.ZqoGQXirDaI_IzcqQ1J6UQFwROs'
 }
 ```
 
@@ -99,11 +99,12 @@ client.login(token);
 You'll need command handling to handle the bot's conditional scenarios better than chaining `if / else if`.
 
 1. Install the REST Discord API types via `npm install @discordjs/rest discord-api-types`
-2. Replace the index.js script with below. 
+2. Create the deploy-commands.js script with below. 
      1. You'll need to pay attention to the following variables
            - `clientId` - Your client's id
            - `guildId` - Your development server's id
            - `commands` - An array of commands to register. The slash command builder from `@discordjs/builders` is used to build the data for your commands
+
 ```
 const { SlashCommandBuilder } = require('@discordjs/builders');
 const { REST } = require('@discordjs/rest');
@@ -122,4 +123,17 @@ const rest = new REST({ version: '9' }).setToken(token);
 rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: commands })
 	.then(() => console.log('Successfully registered application commands.'))
 	.catch(console.error);
+```
+
+3. Add the config.json the `clientId` and `guildId` like below
+    1. You can find the `clientId` and `guildId` in Discord.
+         1. Go to your settings. 
+         2. On the "Advanced" page, turn on "Developer Mode". This will enable a "Copy ID" button in the context menu when you right-click on a server icon, a user's profile, etc.
+
+```
+{
+    "clientId": "123456789012345678",
+    "guildId": "876543210987654321",
+    "token": "OTUyNzM4MjMxMTMxMjA1NjQy.Yi6Ynw.ZqoGQXirDaI_IzcqQ1J6UQFwROs"
+}
 ```
