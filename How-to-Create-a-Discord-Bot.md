@@ -56,3 +56,10 @@ When it creates it, it'll look like below.
 <img width="1254" alt="image" src="https://user-images.githubusercontent.com/13317525/158101702-dfb643ef-3b5d-4679-9f30-565127bab742.png">
     3. For 'Bot Permissions', select the following from the image below. 
 <img width="1247" alt="image" src="https://user-images.githubusercontent.com/13317525/158101806-306b9524-c3f9-4afd-9ebb-5dafb10b1e9e.png">
+
+5. Copy and paste the url generated below to your browser. Select which Server you want to test your bot on.
+<img width="821" alt="image" src="https://user-images.githubusercontent.com/13317525/158102006-283f92b7-1a03-41ad-8dcf-847db36158f1.png">
+
+6. Approve it for all its requested permissions. It'll ping your Server that it's added.
+<img width="863" alt="image" src="https://user-images.githubusercontent.com/13317525/158102075-792d0b8b-5720-4f91-b3bb-b050a70f9815.png">
+
