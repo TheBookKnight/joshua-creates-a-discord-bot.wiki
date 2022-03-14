@@ -6,6 +6,7 @@ WARNING: These instructions will be for Macbook. You may use the Discord docs to
 1. [latest XCode](https://developer.apple.com/xcode/) (You might not need it for Windows)
 2. [latest Homebrew](https://brew.sh/)
 3. [latest Node](https://nodejs.org/en/)
+4. [Discord.js](https://github.com/discordjs/discord.js) - Follow Chapter 1 for how (requires above 3 prereqs)
 
 # CH 0: Initialize Discord App
 
@@ -24,7 +25,8 @@ When it creates it, it'll look like below.
 # CH 1: Setup your MacBook local environment
 
 1. Create a folder to host your project files.
-2. Via your CLI (I used Terminal), make that folder your root. Then, initialize your project directory via running `npm init`
+2. Via your CLI (I used Terminal), make that folder your root. Then, initialize your project directory via running `npm init`. It'll ask you a series of questions. But, you can skip it with `npm init -y`. Feel free to specify the details.
 <img width="535" alt="image" src="https://user-images.githubusercontent.com/13317525/158095032-dd7cc6ac-a574-406f-974f-50603a7a888d.png">
 
-3. 
+3. Run `npm install discord.js`. It'll download dependencies to interact with Discord API.
+    1. Optional, but run `npm install --save-dev eslint`. Linters check syntax and enforces consistent code that follows specific style rules. But, you can define them yourself. Follow the rest of [these steps](https://discordjs.guide/preparations/setting-up-a-linter.html#setting-up-eslint-rules) to define some rules
