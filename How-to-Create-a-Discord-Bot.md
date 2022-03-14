@@ -22,7 +22,7 @@ When it creates it, it'll look like below.
 
 <img width="1245" alt="image" src="https://user-images.githubusercontent.com/13317525/158089622-bb958f2f-b9f1-4b24-8898-996f334d3479.png">
 
-# CH 1: Setup your MacBook local environment
+# CH 1: Setup your Discord bot dependencies
 
 1. Create a folder to host your project files.
 2. Via your CLI (I used Terminal), make that folder your root. Then, initialize your project directory via running `npm init`. It'll ask you a series of questions. But, you can skip it with `npm init -y`. Feel free to specify the details.
@@ -30,3 +30,10 @@ When it creates it, it'll look like below.
 
 3. Run `npm install discord.js`. It'll download dependencies to interact with Discord API.
     1. Optional, but run `npm install --save-dev eslint`. Linters check syntax and enforces consistent code that follows specific style rules. But, you can define them yourself. Follow the rest of [these steps](https://discordjs.guide/preparations/setting-up-a-linter.html#setting-up-eslint-rules) to define some rules
+
+# CH 2: Setup your Discord bot app
+
+1. Copy and save your bot's token in your private notes. NOTE: Do NOT share it with anyone or [they'll possess your bot](https://discordjs.guide/preparations/setting-up-a-bot-application.html#token-leak-scenario)! For example, below's token is `OTUyNzM4MjMxMTMxMjA1NjQy.Yi6Ynw.ZqoGQXirDaI_IzcqQ1J6UQFwROs` (if leaked, you can reset it)
+<img width="829" alt="image" src="https://user-images.githubusercontent.com/13317525/158096552-55b49e96-51a7-43b1-8e4f-cd4e39f51e5d.png">
+
+
