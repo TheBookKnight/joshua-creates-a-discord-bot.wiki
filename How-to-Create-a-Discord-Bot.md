@@ -126,7 +126,8 @@ rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: commands })
 ```
 
 3. Add the config.json the `clientId` and `guildId` like below
-    1. You can find the `clientId` and `guildId` in Discord.
+    1. You can find the `clientId` via your url
+    2. You can find the `guildId` in Discord.
          1. Go to your settings. 
          2. On the "Advanced" page, turn on "Developer Mode". This will enable a "Copy ID" button in the context menu when you right-click on a server icon, a user's profile, etc.
 <img width="953" alt="image" src="https://user-images.githubusercontent.com/13317525/158106061-d24b336a-ca2b-4e1d-95ba-dc74b2977957.png">
@@ -140,3 +141,31 @@ Your config.json should look similarly like below
     "token": "OTUyNzM4MjMxMTMxMjA1NjQy.Yi6Ynw.ZqoGQXirDaI_IzcqQ1J6UQFwROs"
 }
 ```
+
+4. Run `node deploy-commands.js` to register your commands to the server. You need to run it each time you add/edit existing commands.
+
+5. Add below the code to the index.js file. 
+    1. `.isCommand()` checks if interaction is a command
+    2. `.commandName()` checks what command it is
+    3. `.reply()` responds to interactions
+
+```
+client.on('interactionCreate', async interaction => {
+	if (!interaction.isCommand()) return;
+
+	const { commandName } = interaction;
+
+	if (commandName === 'ping') {
+		await interaction.reply('Pong!');
+	} else if (commandName === 'server') {
+		await interaction.reply('Server info.');
+	} else if (commandName === 'user') {
+		await interaction.reply('User info.');
+	}
+});
+```
+
+6. Cancel the app process if it's still running by key combo `CTRL` + `C`. Then, rerun the app with `node index.js`
+    1. In your test Discord server, if you type and enter one of the commands in the input box prefixed with a "/", the bot will respond!
+<img width="576" alt="image" src="https://user-images.githubusercontent.com/13317525/158108286-d1a0dc46-043b-4c53-9cc8-850ea48c83cd.png">
+
