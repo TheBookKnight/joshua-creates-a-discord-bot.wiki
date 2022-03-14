@@ -169,3 +169,12 @@ client.on('interactionCreate', async interaction => {
     1. In your test Discord server, if you type and enter one of the commands in the input box prefixed with a "/", the bot will respond!
 <img width="576" alt="image" src="https://user-images.githubusercontent.com/13317525/158108286-d1a0dc46-043b-4c53-9cc8-850ea48c83cd.png">
 
+7. Replace the index.js `user` and `server` commmands with below. Then, rerun the app. You'll notice that the bot can ping the user and server info 
+```
+...
+	} else if (commandName === 'server') {
+		await interaction.reply(`Server name: ${interaction.guild.name}\nTotal members: ${interaction.guild.memberCount}`);
+	} else if (commandName === 'user') {
+		await interaction.reply(`Your tag: ${interaction.user.tag}\nYour id: ${interaction.user.id}`);
+...
+```
