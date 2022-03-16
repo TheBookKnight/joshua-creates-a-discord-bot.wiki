@@ -178,3 +178,111 @@ client.on('interactionCreate', async interaction => {
 		await interaction.reply(`Your tag: ${interaction.user.tag}\nYour id: ${interaction.user.id}`);
 ...
 ```
+
+# CH 4: Organizing Commands
+If we create more commands for the bot, the 'index.js' will get more messy. It's better to give each command a separate file.
+
+1. Create a 'commands' folder at the project root level
+<img width="263" alt="image" src="https://user-images.githubusercontent.com/13317525/158674388-b37dad3d-a7f4-43bc-961c-007da04b876f.png">
+
+2. Inside the folder, create a 'ping.js' file for your ping command. it should have below.
+
+```
+const { SlashCommandBuilder } = require('@discordjs/builders');
+
+module.exports = {
+    data: new SlashCommandBuilder()
+        .setName('ping')
+        .setDescription('Replies with Pong!'),
+        async execute(interaction) {
+            await interaction.reply('Pong!');
+        }
+}
+```
+
+3. Create another file for each command. Note, for commands that rely on `interaction`, you can code them like below
+
+```
+async execute(interaction) {
+    await interaction.reply(`Server name: ${interaction.guild.name}\nTotal members: ${interaction.guild.memberCount}`);
+}
+```
+
+4. We'll refactor the 'index.js' into below. The `fs` library will filestream the commands into this file.
+
+```
+
+const fs = require('node:fs');
+/*
+Other imports
+*/
+
+const client = /* don't update */
+
+// allows you to access commands in other files
+client.commands = new Collection();
+const commandFiles = fs.readdirSync('./commands')
+	.filter(file => file.endsWith('.js'));
+
+for (const file of commandFiles) {
+	const command = require(`./commands/${file}`);
+	// Set a new item in the Collection
+	// With the key as the command name and the value as the exported module
+	client.commands.set(command.data.name, command);
+}
+
+// Create a new client instance
+const client = new Client({ intents: [Intents.FLAGS.GUILDS] });
+
+// allows you to access commands in other files
+client.commands = new Collection();
+const commandFiles = fs.readdirSync('./commands')
+	.filter(file => file.endsWith('.js'));
+
+for (const file of commandFiles) {
+	const command = require(`./commands/${file}`);
+	// Set a new item in the Collection
+	// With the key as the command name and the value as the exported module
+	client.commands.set(command.data.name, command);
+}
+
+// When the client is ready, run this code (only once)
+client.once('ready', () => { /* don't touch */});
+
+client.on('interactionCreate', async interaction => {
+	if (!interaction.isCommand()) return;
+
+	const command = client.commands.get(interaction.commandName);
+
+	if (!command) return;
+
+	try {
+		await command.execute(interaction)
+	} catch (error) {
+		console.error(error);
+		// 'ephemeral: true' allows the bot output to be visible only to you
+		await interaction.reply({ content: 'There was an error while executing this command!', ephemeral: true })
+	}
+});
+
+/* leave rest of code alone */ 
+```
+
+5. Update your 'deploy-command.js' to below
+
+```
+const fs = require('node:fs');
+/* Leave imports alone */
+
+const commands = [];
+const commandFiles = fs.readdirSync('./commands').filter(file => file.endsWith('.js'));
+
+for (const file of commandFiles) {
+	const command = require(`./commands/${file}`);
+	commands.push(command.data.toJSON());
+}
+
+/* Leave rest of code alone */
+```
+
+6. Redeploy your changes by running `node deploy-commands.js`. Then, rerun the bot by stopping its process (`CTRL` + `C`) and run `node .`
