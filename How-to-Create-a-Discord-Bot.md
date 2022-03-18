@@ -1,5 +1,7 @@
 Joshua Cadavez will create a Discord bot with JavaScript.
 
+See the side menu / TABLE OF CONTENTS for what it will cover.
+
 WARNING: These instructions will be for Macbook. You may use the Discord docs to find alternatives for Windows.
 
 # Prerequisites (instructions in links)
