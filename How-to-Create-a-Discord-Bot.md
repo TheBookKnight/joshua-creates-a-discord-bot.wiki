@@ -286,3 +286,98 @@ for (const file of commandFiles) {
 ```
 
 6. Redeploy your changes by running `node deploy-commands.js`. Then, rerun the bot by stopping its process (`CTRL` + `C`) and run `node .`
+
+# CH 5: Event Handling 
+NodeJS is an event-driven architecture to execute code when a specific event occurs.
+
+1. Modify the 'index.js' file with below 
+```
+/* Leave rest of code alone */
+
+client.once('ready', c => {
+	console.log(`Ready! Logged in as ${c.user.tag}`);
+});
+
+client.on('interactionCreate', interaction => {
+	console.log(`${interaction.user.tag} in #${interaction.channel.name} triggered an interaction.`)
+/*
+Leave rest of code alone
+*/
+```
+2. Create an 'events' folder and add a 'ready.js' and 'interactionCreate.js' file. It should have the code below
+<img width="232" alt="image" src="https://user-images.githubusercontent.com/13317525/158739260-5fe4ceb9-62a7-4de7-8521-ffc5eeccb312.png">
+
+For ready.js
+```
+// When the client is ready, run this code (only once)
+module.exports = {
+	name: 'ready',
+	once: true,
+	execute(client) {
+		console.log(`Ready! Logged in as ${client.user.tag}`);
+	},
+};
+```
+
+For interactionCreate.js
+```
+module.exports = {
+	name: 'interactionCreate',
+	// we pass the client from the index.js file so it can execute commands
+	execute(client, interaction) {
+		console.log(`${interaction.user.tag} in #${interaction.channel.name} triggered an interaction.`);
+		if (!interaction.isCommand()) return;
+
+		const command = client.commands.get(interaction.commandName);
+
+		if (!command) return;
+
+		try {
+			command.execute(interaction)
+		} catch (error) {
+			console.error(error);
+			interaction.reply({ content: 'There was an error while executing this command!', ephemeral: true })
+		}
+	},
+};
+```
+
+3. We'll read in these events by updating the index.js to below
+
+How the full index.js file should look like
+```
+const fs = require('node:fs');
+// Require the necessary discord.js classes
+const { Client, Collection, Intents } = require('discord.js');
+const { token } = require('./config.json');
+
+// Create a new client instance
+const client = new Client({ intents: [Intents.FLAGS.GUILDS] });
+
+const eventFiles = fs.readdirSync('./events')
+	.filter(file => file.endsWith('.js'));
+
+for (const file of eventFiles) {
+	const event = require(`./events/${file}`);
+	if (event.once) {
+		client.once(event.name, (...args) => event.execute(...args));
+	} else {
+		client.on(event.name, async (...args) => await event.execute(client, ...args));
+	}
+}
+
+// allows you to access commands in other files
+client.commands = new Collection();
+const commandFiles = fs.readdirSync('./commands')
+	.filter(file => file.endsWith('.js'));
+
+for (const file of commandFiles) {
+	const command = require(`./commands/${file}`);
+	// Set a new item in the Collection
+	// With the key as the command name and the value as the exported module
+	client.commands.set(command.data.name, command);
+}
+
+// Login to Discord with your client's token
+client.login(token);
+```
